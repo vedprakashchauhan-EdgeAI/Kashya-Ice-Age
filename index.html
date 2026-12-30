@@ -6,68 +6,99 @@
 <title>The Ice Age: Brrr-illiant Facts!</title>
 <style>
   :root {
-    --steel: #3c5a78;
     --slate: #22344d;
-    --teal: #5fd1c8;
-    --glacier: #e8fbff;
     --lime: #b8ff3c;
     --ink: #0f1a2b;
+    --purple: #9b27c9;
   }
   * { box-sizing: border-box; }
+  html, body { height: 100%; }
   body {
     margin: 0;
-    min-height: 100vh;
+    height: 100dvh;
+    overflow: hidden;
+    padding: calc(8px + env(safe-area-inset-top, 0px)) 10px calc(6px + env(safe-area-inset-bottom, 0px));
     font-family: "Comic Sans MS", "Trebuchet MS", system-ui, sans-serif;
     color: var(--ink);
     background: radial-gradient(circle at top, #8fd8e8 0%, #3c5a78 40%, #22344d 75%, #0f1a2b 100%);
     display: flex;
     flex-direction: column;
     align-items: center;
-    padding: 16px;
   }
   h1 {
-    font-size: clamp(1.7rem, 5vw, 2.8rem);
-    margin: 8px 0 12px;
+    font-size: clamp(1.05rem, 3.6vh, 2rem);
+    margin: 0 0 8px;
     text-align: center;
     color: #fff;
-    text-shadow: 3px 3px 0 var(--ink), 0 0 18px var(--lime);
+    text-shadow: 2px 2px 0 var(--ink), 0 0 14px var(--lime);
+    flex: none;
   }
   .book {
-    width: min(94vw, 740px);
-    min-height: 500px;
+    flex: 1;
+    min-height: 0;
+    width: min(98vw, 1100px);
     background: linear-gradient(180deg, #f0f9ff 0%, #d4ecf5 100%);
-    border-radius: 28px;
-    box-shadow: 0 12px 0 var(--ink), 0 0 30px rgba(184, 255, 60, 0.4);
-    padding: 24px;
+    border-radius: 24px;
+    box-shadow: 0 8px 0 var(--ink), 0 0 26px rgba(184, 255, 60, 0.4);
+    padding: clamp(10px, 2vh, 20px);
     display: flex;
     flex-direction: column;
-    border: 5px solid var(--ink);
+    border: 4px solid var(--ink);
   }
-  .page { display: none; flex: 1; flex-direction: column; gap: 12px; animation: flip 0.4s ease; }
-  .page.active { display: flex; }
+  .page { display: none; flex: 1; min-height: 0; }
+  .page.active {
+    display: grid;
+    gap: clamp(6px, 1.4vh, 12px);
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto minmax(0, 1fr) auto auto auto;
+    grid-template-areas: "title" "fig" "text" "quiz" "nav";
+    animation: flip 0.4s ease;
+  }
   @keyframes flip { from { opacity: 0; transform: rotateY(-14deg) scale(0.98); } to { opacity: 1; transform: none; } }
   h2 {
+    grid-area: title;
     margin: 0;
-    font-size: clamp(1.4rem, 4vw, 2rem);
+    font-size: clamp(1.1rem, 3.4vh, 1.9rem);
     color: var(--slate);
     text-shadow: 2px 2px 0 var(--lime);
   }
-  p { font-size: 1.15rem; line-height: 1.5; margin: 0; }
-  .fig { margin: 0; }
-  .art { width: 100%; height: auto; display: block; border-radius: 18px; border: 4px solid var(--ink); }
-  figcaption { text-align: center; font-weight: bold; font-size: 0.95rem; color: var(--slate); margin-top: 6px; }
+  p { grid-area: text; font-size: clamp(0.9rem, 2.3vh, 1.2rem); line-height: 1.4; margin: 0; }
+  .fig {
+    grid-area: fig;
+    margin: 0;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+    border: 4px solid var(--ink);
+    border-radius: 18px;
+    overflow: hidden;
+    background: var(--ink);
+  }
+  .art { flex: 1; min-height: 0; width: 100%; object-fit: contain; display: block; }
+  figcaption {
+    flex: none;
+    text-align: center;
+    font-weight: bold;
+    font-size: clamp(0.8rem, 2vh, 1rem);
+    color: var(--slate);
+    background: #d4ecf5;
+    padding: 4px 8px;
+  }
   .quiz {
+    grid-area: quiz;
     background: linear-gradient(90deg, #8e1fc2, #b44ee6);
     color: #fff;
-    border-radius: 18px;
-    padding: 12px 16px;
+    border-radius: 16px;
+    padding: clamp(6px, 1.4vh, 12px) 14px;
     border: 3px solid var(--ink);
+    font-size: clamp(0.85rem, 2.1vh, 1.1rem);
   }
+  .quiz br { display: none; }
   .quiz button {
-    margin-top: 8px;
+    margin: 6px 10px 0 0;
     font: inherit;
     font-weight: bold;
-    padding: 8px 14px;
+    padding: 5px 12px;
     border: 3px solid var(--ink);
     border-radius: 12px;
     background: #fff;
@@ -76,25 +107,37 @@
     box-shadow: 0 3px 0 var(--ink);
   }
   .quiz button:disabled { opacity: 0.5; cursor: default; box-shadow: none; }
-  .answer { display: none; margin-top: 8px; font-weight: bold; color: #fff; }
-  .answer.show { display: block; }
-  .nav { display: flex; justify-content: space-between; align-items: center; margin-top: auto; padding-top: 16px; gap: 8px; }
+  .answer { display: none; margin-top: 6px; font-weight: bold; color: #fff; }
+  .answer.show { display: inline-block; }
+  .nav { grid-area: nav; display: flex; justify-content: space-between; align-items: center; gap: 8px; }
   .nav button {
     font: inherit;
-    font-size: 1.1rem;
+    font-size: clamp(0.95rem, 2.4vh, 1.15rem);
     font-weight: bold;
-    padding: 10px 20px;
+    padding: clamp(5px, 1.2vh, 10px) 18px;
     border: 3px solid var(--ink);
     border-radius: 16px;
-    background: #9b27c9;
+    background: var(--purple);
     color: #fff;
     cursor: pointer;
-    box-shadow: 0 5px 0 var(--ink);
+    box-shadow: 0 4px 0 var(--ink);
   }
-  .nav button:active { transform: translateY(3px); box-shadow: 0 2px 0 var(--ink); }
-  .nav button:disabled { background: #ccc; cursor: default; box-shadow: none; }
-  .counter { font-weight: bold; color: #7a5cc4; }
-  footer { color: #fff; margin-top: 14px; font-size: 0.95rem; text-shadow: 1px 1px 0 var(--ink); }
+  .nav button:active { transform: translateY(3px); box-shadow: 0 1px 0 var(--ink); }
+  .counter { font-weight: bold; color: #7a12a8; }
+  footer { flex: none; color: #fff; margin-top: 6px; font-size: 0.8rem; text-shadow: 1px 1px 0 var(--ink); }
+
+  @media (min-aspect-ratio: 5/4) {
+    .page.active {
+      grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr);
+      grid-template-rows: auto minmax(0, 1fr) auto auto;
+      grid-template-areas: "title title" "fig text" "fig quiz" "nav nav";
+      column-gap: clamp(12px, 2vw, 24px);
+    }
+    p { align-self: start; }
+  }
+  @media (max-height: 520px) {
+    footer { display: none; }
+  }
 </style>
 </head>
 <body>
