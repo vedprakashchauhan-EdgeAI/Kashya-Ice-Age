@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Ice Age: Brrr-illiant Facts!</title>
+<style>
+  :root {
+    --steel: #3c5a78;
+    --slate: #22344d;
+    --teal: #5fd1c8;
+    --glacier: #e8fbff;
+    --lime: #b8ff3c;
+    --ink: #0f1a2b;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    min-height: 100vh;
+    font-family: "Comic Sans MS", "Trebuchet MS", system-ui, sans-serif;
+    color: var(--ink);
+    background: radial-gradient(circle at top, #8fd8e8 0%, #3c5a78 40%, #22344d 75%, #0f1a2b 100%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 16px;
+  }
+  h1 {
+    font-size: clamp(1.7rem, 5vw, 2.8rem);
+    margin: 8px 0 12px;
+    text-align: center;
+    color: #fff;
+    text-shadow: 3px 3px 0 var(--ink), 0 0 18px var(--lime);
+  }
+  .book {
+    width: min(94vw, 740px);
+    min-height: 500px;
+    background: linear-gradient(180deg, #f0f9ff 0%, #d4ecf5 100%);
+    border-radius: 28px;
+    box-shadow: 0 12px 0 var(--ink), 0 0 30px rgba(184, 255, 60, 0.4);
+    padding: 24px;
+    display: flex;
+    flex-direction: column;
+    border: 5px solid var(--ink);
+  }
+  .page { display: none; flex: 1; flex-direction: column; gap: 12px; animation: flip 0.4s ease; }
+  .page.active { display: flex; }
+  @keyframes flip { from { opacity: 0; transform: rotateY(-14deg) scale(0.98); } to { opacity: 1; transform: none; } }
+  h2 {
+    margin: 0;
+    font-size: clamp(1.4rem, 4vw, 2rem);
+    color: var(--slate);
+    text-shadow: 2px 2px 0 var(--lime);
+  }
+  p { font-size: 1.15rem; line-height: 1.5; margin: 0; }
+  .fig { margin: 0; }
+  .art { width: 100%; height: auto; display: block; border-radius: 18px; border: 4px solid var(--ink); }
+  figcaption { text-align: center; font-weight: bold; font-size: 0.95rem; color: var(--slate); margin-top: 6px; }
+  .quiz {
+    background: linear-gradient(90deg, #8e1fc2, #b44ee6);
+    color: #fff;
+    border-radius: 18px;
+    padding: 12px 16px;
+    border: 3px solid var(--ink);
+  }
+  .quiz button {
+    margin-top: 8px;
+    font: inherit;
+    font-weight: bold;
+    padding: 8px 14px;
+    border: 3px solid var(--ink);
+    border-radius: 12px;
+    background: #fff;
+    color: #7a12a8;
+    cursor: pointer;
+    box-shadow: 0 3px 0 var(--ink);
+  }
+  .quiz button:disabled { opacity: 0.5; cursor: default; box-shadow: none; }
+  .answer { display: none; margin-top: 8px; font-weight: bold; color: #fff; }
+  .answer.show { display: block; }
+  .nav { display: flex; justify-content: space-between; align-items: center; margin-top: auto; padding-top: 16px; gap: 8px; }
+  .nav button {
+    font: inherit;
+    font-size: 1.1rem;
+    font-weight: bold;
+    padding: 10px 20px;
+    border: 3px solid var(--ink);
+    border-radius: 16px;
+    background: #9b27c9;
+    color: #fff;
+    cursor: pointer;
+    box-shadow: 0 5px 0 var(--ink);
+  }
+  .nav button:active { transform: translateY(3px); box-shadow: 0 2px 0 var(--ink); }
+  .nav button:disabled { background: #ccc; cursor: default; box-shadow: none; }
+  .counter { font-weight: bold; color: #7a5cc4; }
+  footer { color: #fff; margin-top: 14px; font-size: 0.95rem; text-shadow: 1px 1px 0 var(--ink); }
+</style>
+</head>
+<body>
+
+<h1>❄️ The Ice Age: Brrr-illiant Facts! ❄️</h1>
+
+<div class="book" id="book">
+
+  <section class="page active">
+    <h2>Do You Want to Learn About the Ice Age?</h2>
+    <figure class="fig"><img class="art" alt="Woolly mammoth standing before a towering glacier under a stormy sky" src="images/page1-cover.jpg"><figcaption>Welcome to the Ice Age!</figcaption></figure>
+    <p>Imagine a world so chilly you could walk across land that is now under the sea. Welcome to the Ice Age!</p>
+    <div class="nav">
+      <span></span>
+      <button onclick="go(1)">Next ➜</button>
+    </div>
+  </section>
+
+  <section class="page">
+    <h2>What Was It?</h2>
+    <figure class="fig"><img class="art" alt="Woolly mammoth below huge blue glacier ice with a person in the distance" src="images/page2-what-was-it.jpg"><figcaption>Ice up to 3 km thick!</figcaption></figure>
+    <p>Picture giant sheets of ice, some as thick as three of the tallest buildings stacked on top of each other, spreading over North America and northern Europe. Brrr!</p>
+    <div class="quiz">
+      <strong>Quiz:</strong> Did giant ice walls crash down all at once?
+      <br><button onclick="reveal(this)">Show answer</button>
+      <div class="answer">Nope! That's movie magic.</div>
+    </div>
+    <div class="nav">
+      <button onclick="go(-1)">⬅ Back</button>
+      <span class="counter"></span>
+      <button onclick="go(1)">Next ➜</button>
+    </div>
+  </section>
+
+  <section class="page">
+    <h2>When Did It Happen?</h2>
+    <figure class="fig"><img class="art" alt="Dinosaur on the left and woolly mammoth on the right joined by a timeline" src="images/page3-when.jpg"><figcaption>Dinosaurs vanished 66 million years ago. The Ice Age ended 11,700 years ago.</figcaption></figure>
+    <p>The Ice Age came in waves of cold and warm, from about 2.6 million years ago until about 11,700 years ago. Dinosaurs were long gone by then, so no mammoth ever said hello to a T. rex!</p>
+    <div class="quiz">
+      <strong>Quiz:</strong> Did dinosaurs and mammoths hang out together?
+      <br><button onclick="reveal(this)">Show answer</button>
+      <div class="answer">Nope, they missed each other by millions of years!</div>
+    </div>
+    <div class="nav">
+      <button onclick="go(-1)">⬅ Back</button>
+      <span class="counter"></span>
+      <button onclick="go(1)">Next ➜</button>
+    </div>
+  </section>
+
+  <section class="page">
+    <h2>How Cold Was It?</h2>
+    <figure class="fig"><img class="art" alt="Early humans and mammoths crossing a land bridge between icy seas" src="images/page4-how-cold.jpg"><figcaption>Sea level 120 m lower: you could walk here!</figcaption></figure>
+    <p>The world was chilly and dry. Sea levels were about 120 metres lower, so you could walk over what are now seas and islands. Imagine a beach stroll that lasts hundreds of kilometres!</p>
+    <div class="quiz">
+      <strong>Quiz:</strong> Did animals chat and crack jokes with humans?
+      <br><button onclick="reveal(this)">Show answer</button>
+      <div class="answer">Nope, they stayed quiet!</div>
+    </div>
+    <div class="nav">
+      <button onclick="go(-1)">⬅ Back</button>
+      <span class="counter"></span>
+      <button onclick="go(1)">Next ➜</button>
+    </div>
+  </section>
+
+  <section class="page">
+    <h2>Who Lived There?</h2>
+    <figure class="fig"><img class="art" alt="Woolly mammoth, sabre-toothed cat, giant ground sloth and early humans by a shelter" src="images/page5-who-lived.jpg"><figcaption>Mammoth, sabre-toothed cat, giant ground sloth and early humans</figcaption></figure>
+    <p>Woolly mammoths, sabre-toothed cats and giant ground sloths roamed the land. Early humans kept warm in cosy clothes and shelters, and they even hunted these big beasts!</p>
+    <div class="quiz">
+      <strong>Quiz:</strong> Did one squirrel change the weather for the whole planet?
+      <br><button onclick="reveal(this)">Show answer</button>
+      <div class="answer">Nope, that one's Hollywood too!</div>
+    </div>
+    <div class="nav">
+      <button onclick="go(-1)">⬅ Back</button>
+      <span class="counter"></span>
+      <button onclick="go(1)">Next ➜</button>
+    </div>
+  </section>
+
+  <section class="page">
+    <h2>How Did It End?</h2>
+    <figure class="fig"><img class="art" alt="Glacier melting into streams at sunset with a mammoth on the snow" src="images/page6-how-it-ended.jpg"><figcaption>Ice melts, seas rise</figcaption></figure>
+    <p>The planet slowly warmed up, the ice melted and the seas rose. Many big animals said goodbye, and the world got a bit cosier.</p>
+    <div class="quiz">
+      <strong>Quiz:</strong> Did one tiny critter end the Ice Age?
+      <br><button onclick="reveal(this)">Show answer</button>
+      <div class="answer">Nope, it was a slow, planet-sized change!</div>
+    </div>
+    <div class="nav">
+      <button onclick="go(-1)">⬅ Back</button>
+      <span class="counter"></span>
+      <button onclick="go(1)">Next ➜</button>
+    </div>
+  </section>
+
+  <section class="page">
+    <h2>Could It Happen Again?</h2>
+    <figure class="fig"><img class="art" alt="Scientists with weather instruments beside a large melting glacier" src="images/page7-again.jpg"><figcaption>Scientists study glaciers to track our warming planet</figcaption></figure>
+    <p>Scientists think another Ice Age is very unlikely any time soon. Our planet is getting warmer, and that is stronger than the slow changes that could bring a chill back over tens of thousands of years.</p>
+    <div class="quiz">
+      <strong>Quiz:</strong> Could a single freezing winter start a new Ice Age?
+      <br><button onclick="reveal(this)">Show answer</button>
+      <div class="answer">Nope, it takes a very long time!</div>
+    </div>
+    <div class="nav">
+      <button onclick="go(-1)">⬅ Back</button>
+      <span class="counter"></span>
+      <button onclick="go(1)">The End ➜</button>
+    </div>
+  </section>
+
+  <section class="page">
+    <h2>The End! 🎉</h2>
+    <figure class="fig"><img class="art" alt="Woolly mammoth under a rainbow in an icy valley" src="images/page8-end.jpg"><figcaption>Well done, explorer!</figcaption></figure>
+    <p>You now know more about the Ice Age than most grown-ups. Well done, explorer!</p>
+    <div class="nav">
+      <button onclick="go(-1)">⬅ Back</button>
+      <button onclick="restart()">Read again ↺</button>
+    </div>
+  </section>
+
+</div>
+
+<footer>Made by Kashya and friends</footer>
+
+<script>
+  const pages = Array.from(document.querySelectorAll('.page'));
+  let current = 0;
+
+  function show(index) {
+    pages[current].classList.remove('active');
+    current = Math.max(0, Math.min(index, pages.length - 1));
+    pages[current].classList.add('active');
+    pages.forEach((p, i) => {
+      const counter = p.querySelector('.counter');
+      if (counter) counter.textContent = (i + 1) + ' / ' + pages.length;
+    });
+  }
+
+  function go(step) { show(current + step); }
+  function restart() { show(0); }
+
+  function reveal(button) {
+    button.parentElement.querySelector('.answer').classList.add('show');
+    button.disabled = true;
+  }
+
+  let startX = null;
+  const book = document.getElementById('book');
+  book.addEventListener('touchstart', e => { startX = e.touches[0].clientX; }, { passive: true });
+  book.addEventListener('touchend', e => {
+    if (startX === null) return;
+    const dx = e.changedTouches[0].clientX - startX;
+    if (dx < -50) go(1);
+    if (dx > 50) go(-1);
+    startX = null;
+  });
+
+  document.addEventListener('keydown', e => {
+    if (e.key === 'ArrowRight') go(1);
+    if (e.key === 'ArrowLeft') go(-1);
+  });
+
+  show(0);
+</script>
+</body>
+</html>
